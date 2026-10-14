@@ -50,6 +50,12 @@ button {
   cursor: pointer;
 }
 
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(15, 108, 189, 0.4);
+  outline-offset: 3px;
+}
+
 .page-shell {
   min-height: 100vh;
 }
@@ -103,6 +109,17 @@ button {
   padding: 28px 20px 56px;
 }
 
+.login-shell {
+  --login-ink: #17211e;
+  --login-blue: #1768a8;
+  --login-green: #26734d;
+  --login-gold: #b78a32;
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(23, 104, 168, 0.12), transparent 38%),
+    radial-gradient(ellipse at 88% 82%, rgba(38, 115, 77, 0.1), transparent 36%),
+    linear-gradient(135deg, #f4f7f5 0%, #eaf1f4 100%);
+}
+
 .login-card,
 .dashboard-card {
   width: min(100%, 460px);
@@ -114,8 +131,20 @@ button {
   padding: 28px 28px 20px;
 }
 
+.login-card {
+  border-color: #d6dfda;
+  border-top: 3px solid var(--login-gold);
+  color: var(--login-ink);
+  box-shadow: 0 20px 55px rgba(20, 39, 32, 0.13);
+}
+
 .dashboard-card {
   width: min(100%, 780px);
+}
+
+.login-card .brand-mark-large {
+  background: linear-gradient(135deg, #145f99, var(--login-green));
+  box-shadow: 0 0 0 3px rgba(183, 138, 50, 0.18), var(--shadow-md);
 }
 
 .header-block {
@@ -156,6 +185,14 @@ h3 {
   color: var(--color-muted);
 }
 
+.login-card .eyebrow {
+  color: var(--login-green);
+}
+
+.login-card .header-block h1 {
+  color: var(--login-ink);
+}
+
 .login-form {
   display: grid;
   gap: 16px;
@@ -183,6 +220,31 @@ h3 {
   border-color: var(--color-primary);
 }
 
+.login-card .field input:focus {
+  outline-color: rgba(23, 104, 168, 0.22);
+  border-color: var(--login-blue);
+}
+
+.login-identifier-note {
+  margin: -6px 0 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.login-utility-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.password-toggle {
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .inline-actions,
 .footer-actions,
 .hero-header {
@@ -207,11 +269,21 @@ h3 {
   box-shadow: var(--shadow-md);
 }
 
+.login-card .primary-button {
+  background: linear-gradient(135deg, #145f99, var(--login-blue));
+  border-radius: 8px;
+}
+
 .secondary-button {
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   color: var(--color-text);
   padding: 10px 14px;
+}
+
+.login-card .secondary-button {
+  border-radius: 8px;
+  border-color: #c8d5cf;
 }
 
 .ghost-button {
@@ -245,6 +317,15 @@ h3 {
   color: var(--color-primary);
   text-decoration: none;
   font-weight: 600;
+}
+
+.login-card .text-link {
+  color: var(--login-blue);
+}
+
+.login-security-note {
+  color: var(--color-muted);
+  font-size: 12px;
 }
 
 .meta-bar {
@@ -338,5 +419,13 @@ h3 {
   .topbar {
     padding-left: 18px;
     padding-right: 18px;
+  }
+
+  .login-shell {
+    padding: 24px 16px 40px;
+  }
+
+  .login-card {
+    padding: 24px 20px 20px;
   }
 }

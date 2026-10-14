@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { DashboardPage } from '../pages/DashboardPage';
+import DashboardLayout from '../components/Layout/dashboardLayout';
 import { LoginPage } from '../pages/LoginPage';
 import { useAuth } from '../hooks/useAuth';
 
@@ -26,7 +27,7 @@ export function App() {
           path="/dashboard"
           element={
             <ProtectedRoute>
-              <DashboardPage />
+              <DashboardLayout />
             </ProtectedRoute>
           }
         />
